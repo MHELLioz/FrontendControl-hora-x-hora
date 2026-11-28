@@ -1,0 +1,236 @@
+:root {
+  --bg-app: #f1f5f9;
+  --bg-card: #ffffff;
+  --color-primario: #0f172a;
+  --color-acento: #2563eb;
+  --texto-principal: #1e293b;
+  --texto-secundario: #64748b;
+  --borde: #cbd5e1;
+
+  /* Semáforos de eficiencia y S/Q */
+  --verde-bg: #dcfce7;
+  --verde-txt: #166534;
+  --amarillo-bg: #fef9c3;
+  --amarillo-txt: #854d0e;
+  --rojo-bg: #fee2e2;
+  --rojo-txt: #991b1b;
+
+  --radio: 8px;
+  --sombra: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: var(--bg-app);
+  color: var(--texto-principal);
+}
+
+/* Barra superior con Flexbox */
+.topbar {
+  background-color: var(--color-primario);
+  color: #fff;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.brand, .filtros-linea {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.badge-rol {
+  background: var(--color-acento);
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.badge-alerta {
+  background: #f59e0b;
+  color: #000;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.contenedor-principal {
+  max-width: 1300px;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Formulario con Flexbox */
+.panel-captura, .panel-dashboard {
+  background: var(--bg-card);
+  padding: 1.5rem;
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+
+.form-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1rem;
+  align-items: flex-end;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1 1 170px;
+}
+
+.campo-ancho {
+  flex: 2 1 320px;
+}
+
+.checks-sq {
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 0.5rem;
+}
+
+input, select {
+  padding: 0.55rem;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+.btn-primario {
+  background: var(--color-acento);
+  color: #fff;
+  border: none;
+  padding: 0.65rem 1.25rem;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primario:hover {
+  opacity: 0.92;
+}
+
+.alerta-error {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--rojo-bg);
+  color: var(--rojo-txt);
+  border-left: 4px solid var(--rojo-txt);
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+.oculto {
+  display: none;
+}
+
+/* Dashboard y CSS Grid responsivo */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.kpis-rapidos {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.contador-badge {
+  background: var(--bg-app);
+  padding: 0.4rem 0.85rem;
+  border-radius: 6px;
+  border: 1px solid var(--borde);
+  font-size: 0.9rem;
+}
+
+.grid-tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 1.25rem;
+}
+
+.tarjeta-bloque {
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  background: #fff;
+}
+
+.tarjeta-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--borde);
+  padding-bottom: 0.5rem;
+}
+
+.eficiencia-pill {
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.ef-verde { background: var(--verde-bg); color: var(--verde-txt); }
+.ef-amarillo { background: var(--amarillo-bg); color: var(--amarillo-txt); }
+.ef-rojo { background: var(--rojo-bg); color: var(--rojo-txt); }
+
+.metricas-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.sq-status {
+  display: flex;
+  justify-content: space-between;
+  background: var(--bg-app);
+  padding: 0.5rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+.btn-secundario {
+  background: transparent;
+  color: #fff;
+  border: 1px solid #94a3b8;
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+.btn-secundario:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.ok { color: var(--verde-txt); font-weight: 700; }
+.fail { color: var(--rojo-txt); font-weight: 700; }

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Control de Producción | Hora por Hora</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <!-- Barra Superior (Flexbox) -->
+  <header class="topbar"> 
+    <div class="brand">
+      <h1>Control Hora por Hora</h1>
+      <span id="badge-rol" class="badge-rol">Rol: Líder (Línea 1)</span>
+    </div>
+    <div class="filtros-linea">
+      <label>
+  Simular Rol JWT:
+  <select id="select-rol">
+    <option value="Lider">Líder (Línea 1)</option>
+    <option value="Operador">Operador (Solo lectura)</option>
+    <option value="Supervisor">Supervisor</option>
+    <option value="Gerente">Gerente</option>
+  </select>
+</label>
+<button type="button" id="btn-reset-demo" class="btn-secundario">Reiniciar Demo</button>
+      <label>
+        Línea:
+        <select id="select-linea">
+          <option value="1">Línea 01 - Ensamble</option>
+          <option value="2">Línea 02 - Empaque</option>
+        </select>
+      </label>
+      <label>
+        Turno:
+        <select id="select-turno">
+          <option value="Matutino">Matutino</option>
+          <option value="Vespertino">Vespertino</option>
+          <option value="Nocturno">Nocturno</option>
+        </select>
+      </label>
+      <span id="badge-prestado" class="badge-alerta oculto">Líder Prestado</span>
+    </div>
+  </header>
+
+  <main class="contenedor-principal">
+    <!-- Sección 1: Formulario de Captura Horaria -->
+    <section class="panel-captura" aria-labelledby="titulo-captura">
+      <h2 id="titulo-captura">Registro de Bloque Horario</h2>
+      
+      <form id="form-produccion" class="form-grid" novalidate>
+        <div class="campo">
+          <label for="celda">Celda / Estación *</label>
+          <select id="celda" name="id_celda">
+            <option value="">Seleccione celda...</option>
+            <option value="C1">Celda 01</option>
+            <option value="C2">Celda 02</option>
+            <option value="C3">Celda 03</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="bloque">Bloque Horario *</label>
+          <select id="bloque" name="bloque_horario">
+            <option value="">Seleccione bloque...</option>
+            <option value="07:00 - 08:00">07:00 - 08:00</option>
+            <option value="08:00 - 09:00">08:00 - 09:00</option>
+            <option value="09:00 - 10:00">09:00 - 10:00</option>
+            <option value="10:00 - 11:00">10:00 - 11:00</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="cantidad-real">Piezas Buenas (Real) *</label>
+          <input type="number" id="cantidad-real" name="cantidad_real" min="0" placeholder="Ej. 960" />
+        </div>
+
+        <div class="campo">
+          <label for="piezas-calidad">Retiradas Calidad</label>
+          <input type="number" id="piezas-calidad" name="piezas_calidad" min="0" value="0" />
+        </div>
+
+        <div class="campo">
+          <label for="tiempo-muerto">Tiempo Muerto (min)</label>
+          <input type="number" id="tiempo-muerto" name="minutos_tiempo_muerto" min="0" max="60" value="0" />
+        </div>
+
+        <div class="campo checks-sq">
+          <label><input type="checkbox" id="seguridad-ok" checked /> Seguridad OK (✓)</label>
+          <label><input type="checkbox" id="calidad-ok" checked /> Calidad OK (✓)</label>
+        </div>
+
+        <div class="campo campo-ancho">
+          <label for="observaciones">Observaciones S/Q o Motivo de Paro</label>
+          <input type="text" id="observaciones" name="observaciones_sq" placeholder="Obligatorio si hay paro o tacha (✗)" />
+        </div>
+
+        <div class="acciones-form">
+          <button type="submit" class="btn-primario">Registrar Hora</button>
+        </div>
+      </form>
+
+      <!-- Contenedor visual para errores de validación JS -->
+      <div id="mensajes-error" class="alerta-error oculto" role="alert"></div>
+    </section>
+
+    <!-- Sección 2: Dashboard Hora por Hora (CSS Grid + Contador) -->
+    <section class="panel-dashboard" aria-labelledby="titulo-dashboard">
+      <div class="dashboard-header">
+        <h2 id="titulo-dashboard">Tablero Hora por Hora (Meta Base: <span id="meta-base">960</span> pzas/hr)</h2>
+        <div class="kpis-rapidos">
+          <span class="contador-badge">Bloques registrados: <strong id="contador-registros">0</strong></span>
+          <span class="contador-badge">Acumulado Turno: <strong id="acumulado-turno">0</strong> pzas</span>
+        </div>
+      </div>
+
+      <!-- Grid responsivo donde se inyectan las tarjetas mediante .map() -->
+      <div id="grid-bloques" class="grid-tarjetas"></div>
+    </section>
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
