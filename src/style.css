@@ -234,3 +234,160 @@ input, select {
 
 .ok { color: var(--verde-txt); font-weight: 700; }
 .fail { color: var(--rojo-txt); font-weight: 700; }
+
+/* Badges de Modo y Edición */
+.badge-modo {
+  background: #334155;
+  color: #e2e8f0;
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+}
+
+.captura-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.badge-edicion {
+  background: var(--amarillo-bg);
+  color: var(--amarillo-txt);
+  border: 1px solid #eab308;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+/* Barra de Búsqueda y Filtrado Dinámico */
+.barra-filtros-dinamicos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  background: var(--bg-app);
+  padding: 1rem;
+  border-radius: 6px;
+  margin-bottom: 1.25rem;
+  align-items: flex-end;
+}
+
+/* Botones de Acción CRUD y Secundarios */
+.btn-outline {
+  background: #fff;
+  color: var(--color-acento);
+  border: 1px solid var(--color-acento);
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-outline:hover { background: #eff6ff; }
+
+.btn-cancelar {
+  background: #64748b;
+  color: #fff;
+  border: none;
+  padding: 0.65rem 1rem;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.acciones-tarjeta {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.btn-accion {
+  flex: 1;
+  padding: 0.3rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-editar {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+.btn-editar:hover { background: #bae6fd; }
+
+.btn-eliminar {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+.btn-eliminar:hover { background: #fecaca; }
+
+/* Badges de Estado en Celdas */
+.badge-estado {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.badge-neutro {
+  background: #e2e8f0;
+  color: #475569;
+}
+
+.obs-texto {
+  font-style: italic;
+  color: var(--texto-principal);
+  opacity: 0.85;
+}
+
+/* Estado Vacío (Empty State) */
+.empty-state {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  border: 2px dashed var(--borde);
+  border-radius: var(--radio);
+  color: var(--texto-secundario);
+  background: #f8fafc;
+}
+
+.empty-state h3 {
+  color: var(--texto-principal);
+  margin-bottom: 0.4rem;
+}
+
+/* Estado de Carga y Notificaciones Toast */
+.estado-carga {
+  background: #dbeafe;
+  color: #1e40af;
+  padding: 0.75rem;
+  border-radius: 6px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  padding: 0.85rem 1.25rem;
+  border-radius: 8px;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+}
+
+.toast-exito {
+  background: #166534;
+  color: #fff;
+}
+
+.toast-error {
+  background: #991b1b;
+  color: #fff;
+}

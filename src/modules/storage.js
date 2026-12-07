@@ -1,33 +1,33 @@
-const STORAGE_KEY = 'hxh_registros_v1';
+const STORAGE_KEY = 'hxh_produccion_crud_v2';
 
-// Datos semilla iniciales (simulan la respuesta inicial de GET /api/dashboard)
-const DATOS_INICIALES = [
-  {
-    id_registro: 101,
-    id_celda: 'C1',
-    bloque_horario: '07:00 - 08:00',
-    cantidad_esperada: 960,
-    minutos_tiempo_muerto: 6,
-    cantidad_real: 880,
-    piezas_calidad: 2,
-    seguridad_ok: true,
-    calidad_ok: true,
-    observaciones_sq: 'Ajuste menor en sensor de entrada'
+export function leerStorageSeguro(clave = STORAGE_KEY, valorPorDefecto = []) {
+  try {
+    const raw = localStorage.getItem(clave);
+    if (!raw) return valorPorDefecto;
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : valorPorDefecto;
+  } catch (error) {
+    console.error(`Error al leer localStorage (${clave}):`, error);
+    localStorage.removeItem(clave);
+    return valorPorDefecto;
   }
-];
-
-export function obtenerRegistrosLocales() {
-  const data = localStorage.getItem(STORAGE_KEY);
-  if (!data) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(DATOS_INICIALES));
-    return [...DATOS_INICIALES];
-  }
-  return JSON.parse(data);
 }
 
-export function guardarRegistroLocal(nuevoRegistro) {
-  const actuales = obtenerRegistrosLocales();
-  const actualizados = [...actuales, nuevoRegistro];
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(actualizados));
-  return actualizados;
+export function guardarStorageSeguro(datos, clave = STORAGE_KEY) {
+  try {
+    const serializado = JSON.stringify(datos);
+    localStorage.setItem(clave, serializado);
+    return true;
+  } catch (error) {
+    console.error(`Error al guardar en localStorage (${clave}):`, error);
+    return false;
+  }
+}
+
+export function limpiarStorageSeguro(clave = STORAGE_KEY) {
+  try {
+    localStorage.removeItem(clave);
+  } catch (error) {
+    console.error('Error al limpiar localStorage:', error);
+  }
 }

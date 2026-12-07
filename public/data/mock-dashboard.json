@@ -1,0 +1,50 @@
+[
+  {
+    "idRegistro": 101,
+    "idLinea": 1,
+    "turno": "Matutino",
+    "idCelda": 1,
+    "nombreCelda": "Celda 01",
+    "bloqueHorario": "07:00 - 08:00",
+    "cantidadEsperada": 960,
+    "minutosTiempoMuerto": 0,
+    "cantidadReal": 960,
+    "piezasCalidad": 0,
+    "seguridadOk": true,
+    "calidadOk": true,
+    "observacionesSq": "Arranque de turno sin incidencias",
+    "registradoPor": "Carlos Mendoza"
+  },
+  {
+    "idRegistro": 102,
+    "idLinea": 1,
+    "turno": "Matutino",
+    "idCelda": 2,
+    "nombreCelda": "Celda 02",
+    "bloqueHorario": "07:00 - 08:00",
+    "cantidadEsperada": 960,
+    "minutosTiempoMuerto": 9,
+    "cantidadReal": 816,
+    "piezasCalidad": 4,
+    "seguridadOk": true,
+    "calidadOk": true,
+    "observacionesSq": "Ajuste en guía de alimentación",
+    "registradoPor": "Carlos Mendoza"
+  },
+  {
+    "idRegistro": 103,
+    "idLinea": 1,
+    "turno": "Matutino",
+    "idCelda": 3,
+    "nombreCelda": "Celda 03",
+    "bloqueHorario": "07:00 - 08:00",
+    "cantidadEsperada": 960,
+    "minutosTiempoMuerto": 15,
+    "cantidadReal": 690,
+    "piezasCalidad": 8,
+    "seguridadOk": true,
+    "calidadOk": false,
+    "observacionesSq": "Falla en sensor óptico + 8 piezas con rebaba",
+    "registradoPor": "Ana Torres"
+  }
+]
